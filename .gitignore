@@ -1,0 +1,17 @@
+# 忽略編譯生成的檔案和目錄
+build/
+bin/
+*.bin
+*.elf
+*.hex
+*.o
+*.map
+
+# 忽略 STM32CubeIDE 或其他工具生成的目錄
+Debug/
+Release/
+.settings/
+
+# 忽略臨時檔案
+*.log
+*.tmp

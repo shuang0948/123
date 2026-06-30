@@ -1,0 +1,43 @@
+{
+    // Use IntelliSense to learn about possible attributes.
+    // Hover to view descriptions of existing attributes.
+    // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
+    "version": "0.2.0",
+    "configurations": [
+        
+        {
+            "name": "OpenOCD Debug",
+            "cwd": "${workspaceFolder}",
+            "executable": "${workspaceFolder}/build/aifi_core.elf", //指定除錯所用的 ELF 檔
+            "request": "launch",    //啟動除錯模式
+            "type": "cortex-debug", //指定使用的除錯擴充
+            "servertype": "openocd",
+            "device": "STM32F303C8",// MCU 型號
+            "windows": {
+                "configFiles": [
+                    "C:/msys64/mingw64/share/openocd/scripts/interface/stlink.cfg", //指定使用 ST-Link 介面
+                    // "C:/msys64/mingw64/share/openocd/scripts/target/stm32f1x.cfg" // for original STM
+                    "C:/msys64/mingw64/share/openocd/scripts/target/stm32f3x.cfg" // for original STM:目標晶片為 STM32G4 系列
+                    // "${workspaceRoot}/configs/cs-stm32f1x.cfg"  // for Chineses clone STM
+                ],
+            },
+            "linux": {
+                "configFiles": [
+                    "/usr/share/openocd/scripts/interface/stlink-v2-1.cfg",
+                    // "/usr/share/openocd/scripts/target/stm32f1x.cfg" // for original STM
+                    "${workspaceRoot}/configs/cs-stm32f1x.cfg"  // for Chineses clone STM
+                ]
+            },
+            "preLaunchCommands": ["make -j8"],
+            "swoConfig": {
+                "enabled": true,
+                "cpuFrequency": 8000000,
+                "swoFrequency": 2000000,
+                "source": "probe",
+                "decoders": [
+                    { "type": "console", "label": "ITM", "port": 0 }
+                ]
+            }
+        }
+    ]
+}

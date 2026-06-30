@@ -1,0 +1,28 @@
+{
+    "cortex-debug.openocdPath.windows":"C:/msys64/mingw64/bin/openocd.exe",
+    "cortex-debug.gdbPath.windows": "C:/msys64/mingw64/bin/arm-none-eabi-gdb.exe",
+    "cortex-debug.variableUseNaturalFormat": true,
+    "cortex-debug.openocdPath.linux": "/usr/bin/openocd",
+    "cortex-debug.gdbPath.linux": "/usr/bin/arm-none-eabi-gdb",
+    "files.associations": {
+        "aifi_task.h": "c",
+        "stm32f3xx_hal.h": "c",
+        "stm32f3xx_hal_conf.h": "c",
+        "led_ws2812.h": "c",
+        "fsm.h": "c",
+        "aifi_config.h": "c",
+        "motion_engine.h": "c",
+        "flash_page_f1.h": "c",
+        "ir_proximity.h": "c",
+        "main.h": "c",
+        "pwm_controller_pca9685.h": "c",
+        "pwm_servo.h": "c",
+        "joint_servo.h": "c",
+        "current_monitor_ina226.h": "c",
+        "stm32f3xx_hal_i2c.h": "c",
+        "arm_math.h": "c",
+        "cstdlib": "c",
+        "string.h": "c",
+        "freertos.h": "c"
+    },
+}
